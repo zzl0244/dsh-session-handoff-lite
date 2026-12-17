@@ -97,6 +97,16 @@ plugin loads at startup, so **a restart is required** after the first install.
 Clone or copy this repository, then use "Add plugin" in the plugin manager and point it at the
 directory that holds `package.json` and `cordis.patch.yml`.
 
+
+### LAN install (read-only package repository on the NAS)
+
+On the same LAN you can pull the prebuilt package straight from the read-only repository on
+the NAS (**no GitHub, no npm** involved):
+
+```bash
+dsh plugin --profile web add http://192.168.2.108:8901/dsh-session-handoff-lite-0.1.0.tgz
+```
+
 ## Uninstall
 
 Remove the package name from the profile's `package.json` `dependencies` and from

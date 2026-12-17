@@ -88,6 +88,15 @@ dsh plugin --profile web add git+https://github.com/zzl0244/dsh-session-handoff-
 先 clone 或拷贝本仓库，再在插件管理器里「Add plugin」指向本目录（含 `package.json` 与
 `cordis.patch.yml` 的那一层）。
 
+
+### 局域网直连（NAS 包仓库，不需要外网）
+
+同一局域网内可以直接从 NAS 上的只读包仓库拉预编译包（**不碰 GitHub、不碰 npm**）：
+
+```bash
+dsh plugin --profile web add http://192.168.2.108:8901/dsh-session-handoff-lite-0.1.0.tgz
+```
+
 ## 卸载
 
 从 profile 的 `package.json` 的 `dependencies` 与 `dsh.profile.bundles` 两处删掉包名，
