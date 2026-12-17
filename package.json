@@ -1,0 +1,53 @@
+{
+  "name": "dsh-session-handoff-lite",
+  "version": "0.1.0",
+  "description": "Minimal session handoff plugin for DSH: creates a sibling session in the current workspace and delivers one fixed-format handoff summary. The handoff never auto-executes.",
+  "license": "MIT",
+  "author": "zzl0244",
+  "homepage": "https://github.com/zzl0244/dsh-session-handoff-lite",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zzl0244/dsh-session-handoff-lite.git"
+  },
+  "bugs": {
+    "url": "https://github.com/zzl0244/dsh-session-handoff-lite/issues"
+  },
+  "keywords": [
+    "deepseek",
+    "dsh",
+    "dsh-plugin",
+    "handoff",
+    "session"
+  ],
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json",
+    "./icon": "./icon.svg",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "icon.svg",
+    "locale/*.json",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.3.0-rc.1 <0.4.0-0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}

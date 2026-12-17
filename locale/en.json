@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Session handoff (lite)",
+    "description": "Adds a `handoff` tool that creates one sibling session in the current workspace and delivers a fixed-format summary (background / findings / next / files / constraints). The new session only receives the background and waits for the user; the handoff never executes by itself. There is no send-back path, no session addressing and no cross-session ledger."
+  }
+}

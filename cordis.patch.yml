@@ -1,0 +1,6 @@
+# 只插一行：把 dsh-session-handoff-lite 挂进 web profile。
+# 不改任何官方条目；卸载时删掉 profile package.json 里
+# dependencies 的 "dsh-session-handoff-lite" 与 dsh.profile.bundles 里的包名即可。
+- insert:
+    - id: session-handoff-lite
+      name: dsh-session-handoff-lite
