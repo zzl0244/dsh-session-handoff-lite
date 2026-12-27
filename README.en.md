@@ -125,6 +125,12 @@ and leaves no background task behind.
 node --test test/*.test.mjs
 ```
 
+## DSH 0.4.0 compatibility (2026-12-27)
+
+- With workspace storage v3, `Workspace.path` no longer exists: `findWorkspaceForPath` first uses the public `registry.resolveByPath(cwd)`, then matches through `registry.environments.mainDirectory(defaultEnvironmentId)` (old `item.path` is only a fallback for older hosts/test doubles); the `describeWorkspaces` hint no longer prints `undefined`.
+- `engines.dsh`: `>=0.3.0-rc.1 <0.5.0-0`; version `0.1.1 → 0.1.2`.
+- Verified: `node --test test/*.test.mjs` **22/22** (added workspace-v3 environment directory and `resolveByPath` cases).
+
 ## License
 
 [MIT](LICENSE)

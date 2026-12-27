@@ -113,6 +113,12 @@ dsh plugin --profile web add http://192.168.2.108:8901/dsh-session-handoff-lite-
 node --test test/*.test.mjs
 ```
 
+## DSH 0.4.0 兼容（2026-12-27）
+
+- workspace 存储升到 v3 后 `Workspace.path` 不再存在：`findWorkspaceForPath` 先走公开的 `registry.resolveByPath(cwd)`，再按 `registry.environments.mainDirectory(defaultEnvironmentId)` 匹配（旧 `item.path` 仅作旧版/测试替身回退）；`describeWorkspaces` 提示串不再输出 `undefined`。
+- `engines.dsh`：`>=0.3.0-rc.1 <0.5.0-0`；版本 `0.1.1 → 0.1.2`。
+- 验证：`node --test test/*.test.mjs` **22/22**（新增 workspace v3 环境目录与 `resolveByPath` 用例）。
+
 ## 许可
 
 [MIT](LICENSE)

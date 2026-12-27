@@ -16,6 +16,7 @@ import { join } from 'node:path';
 
 import { runHandoff } from '../lib/index.js';
 import { validateHandoffArgs, buildHandoffText, HANDOFF_PREAMBLE } from '../lib/format.js';
+import { describeWorkspaces, findWorkspaceForPath } from '../lib/workspace.js';
 
 const CWD = join(tmpdir(), 'dsh-session-handoff-lite-test');
 
@@ -230,4 +231,30 @@ test('投递失败 ⇒ 如实报 promptError，且会话已建（sessionId 仍�
   assert.match(result.promptError, /prompt boom/);
   assert.equal(result.prompted, false);
   assert.equal(result.sessionId, 'sess-new-1');
+});
+
+// ── DSH 0.4.0 workspace v3 ──────────────────────────────────────────
+test('DSH 0.4.0 workspace v3：默认环境主目录命中 ⇒ 传 workspaceId，提示不含 undefined', async () => {
+  const registry = {
+    list: () => [{ id: 'ws-3', title: '新版', defaultEnvironmentId: 'env-3' }],
+    environments: { mainDirectory: (id) => (id === 'env-3' ? CWD : '/nope') },
+  };
+  const ctx = makeCtx({ registry });
+  const result = await runHandoff(ctx, GOOD, EXEC);
+  assert.deepEqual(ctx.calls.create[0], { workspaceId: 'ws-3' });
+  assert.equal(result.workspaceApplied, 'ws-3');
+  const text = describeWorkspaces(registry);
+  assert.match(text, /ws-3\s\|\s新版\s\|\s/);
+  assert.doesNotMatch(text, /undefined/);
+});
+
+test('DSH 0.4.0 resolveByPath 优先：命中时直接返回该工作区', async () => {
+  const workspace = { id: 'ws-4', title: '解析命中', defaultEnvironmentId: 'env-4' };
+  const registry = {
+    list: () => [workspace],
+    environments: { mainDirectory: () => '/elsewhere' },
+    resolveByPath: async (p) => (p === CWD ? workspace : undefined),
+  };
+  const found = await findWorkspaceForPath(registry, CWD);
+  assert.equal(found, workspace);
 });

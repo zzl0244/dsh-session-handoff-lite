@@ -1,6 +1,6 @@
 {
   "name": "dsh-session-handoff-lite",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Minimal session handoff plugin for DSH: creates a sibling session in the current workspace and delivers one fixed-format handoff summary. The handoff never auto-executes.",
   "license": "MIT",
   "author": "zzl0244",
@@ -40,7 +40,7 @@
   ],
   "engines": {
     "node": ">=20",
-    "dsh": ">=0.3.0-rc.1 <0.4.0-0"
+    "dsh": ">=0.3.0-rc.1 <0.5.0-0"
   },
   "dsh": {
     "bundle": {
